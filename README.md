@@ -50,18 +50,34 @@ GeckoView and application-services come from Maven. No NDK.
 No mach. The build runs on Windows or Linux.
 
 1. Clone mozilla-firefox/firefox at the commit above, sparse
-   `mobile/android` and `gradle`.
+   `mobile/android`, `gradle`, `toolkit/crashreporter/annotations`,
+   and `browser/extensions/webcompat`. Also fetch two single files
+   from the same commit into place:
+   `toolkit/crashreporter/CrashAnnotations.yaml` and
+   `netwerk/dns/effective_tld_names.dat`.
 2. Apply the patch and copy the new files.
 3. Write `config.status.json` in an objdir (see
    `work/config.status.json.example`) and set `MOZ_OBJDIR` to it.
-4. Set `MOZ_BUILD_DATE=20261207095226`. This pins the GeckoView
+   Keep `MOZ_APPSERVICES_IN_TREE` false. The Nimbus Gradle plugin
+   then downloads the `nimbus-fml` tool for the pinned
+   application-services nightly by itself.
+4. Generate the two file sets mach would make, with a Python that
+   has PyYAML and jsonschema: `work/gen-crashreport.py` writes
+   `CrashReport.kt` into the objdir, and `work/gen-webcompat.py`
+   writes the webcompat addon files into
+   `objdir/mobile/android/webcompat_addon_generated_files`.
+   Edit the paths at the top of each script first.
+5. Set `MOZ_BUILD_DATE=20261207095226`. This pins the GeckoView
    nightly build `164.0.20261207095226`.
-5. Put `sdk.dir`, `branchBuild.fenix.version`, and
+6. Put `sdk.dir`, `branchBuild.fenix.version`, and
    `branchBuild.fenix.versionCode` in
    `mobile/android/fenix/local.properties`.
-6. Put signing data in `mobile/android/fenix/keystore.properties`.
+7. Put signing data in `mobile/android/fenix/keystore.properties`.
    That file is git-ignored. Never commit it.
-7. Run `gradlew :app:assembleRelease` in `mobile/android/fenix`.
+8. Run `gradlew :app:assembleRelease --no-configuration-cache`
+   in `mobile/android/fenix`. The flag matters after any
+   `config.status.json` change: a reused configuration cache
+   keeps the old substs.
 
 ## Public repo rules
 
