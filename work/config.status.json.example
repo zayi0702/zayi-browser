@@ -1,0 +1,41 @@
+{
+ "topsrcdir": "C:/path/to/firefox",
+ "topobjdir": "C:/path/to/objdir",
+ "substs": {
+  "MOZ_BUILD_APP": "mobile/android",
+  "MOZ_APP_VERSION": "164.0a1",
+  "MOZILLA_VERSION": "164.0a1",
+  "GRE_MILESTONE": "164.0a1",
+  "MOZ_UPDATE_CHANNEL": "nightly",
+  "MOZILLA_OFFICIAL": false,
+  "MOZ_AUTOMATION": false,
+  "MOZ_ANDROID_DEBUGGABLE": false,
+  "MOZ_INCLUDE_SOURCE_INFO": false,
+  "MOZ_CRASHREPORTER": false,
+  "MOZ_ANDROID_GECKOVIEW_LITE": false,
+  "MOZ_ANDROID_FAT_AAR_ARCHITECTURES": ["arm64-v8a", "armeabi-v7a", "x86_64"],
+  "MOZ_APPSERVICES_IN_TREE": "0",
+  "DOWNLOAD_ALL_GRADLE_DEPENDENCIES": false,
+  "ANDROID_CPU_ARCH": "arm64-v8a",
+  "ANDROID_NDK_MAJOR_VERSION": "27",
+  "ANDROID_NDK_MINOR_VERSION": "0",
+  "ANDROID_BUILD_TOOLS_VERSION": "37.0.0",
+  "GRADLE_GLEAN_PARSER_VENV": "C:/path/to/objdir/glean-venv",
+  "MOZ_ANDROID_MIN_SDK_VERSION": "26",
+  "MOZ_APP_NAME": "zayibrowser",
+  "MOZ_APP_BASENAME": "ZayiBrowser",
+  "MOZ_APP_DISPLAYNAME": "Zayi Browser",
+  "MOZ_APP_ID": "id.zayi.browser",
+  "MOZ_APP_VENDOR": "Zayi",
+  "MOZ_APP_UA_NAME": "Firefox",
+  "OMNIJAR_NAME": "omni.ja",
+  "ALLOW_INSECURE_GRADLE_REPOSITORIES": false,
+  "ENABLE_MOZSEARCH_PLUGIN": false,
+  "GRADLE_MAVEN_REPOSITORIES": [
+    "https://dl.google.com/dl/android/maven2/",
+    "https://repo.maven.apache.org/maven2/",
+    "https://maven.mozilla.org/maven2/",
+    "https://plugins.gradle.org/m2/"
+  ]
+ }
+}
